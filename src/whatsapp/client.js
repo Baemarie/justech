@@ -1,10 +1,13 @@
-import makeWASocket, {
-  DisconnectReason,
-  downloadContentFromMessage,
-  downloadMediaMessage,
-  fetchLatestBaileysVersion,
-  useMultiFileAuthState,
-} from '@whiskeysockets/baileys';
+import * as baileysNamespace from '@whiskeysockets/baileys';
+
+const baileysDefault = baileysNamespace.default;
+const pick = (name) => baileysNamespace[name] ?? baileysDefault?.[name];
+const makeWASocket = pick('makeWASocket') ?? baileysDefault;
+const DisconnectReason = pick('DisconnectReason');
+const downloadContentFromMessage = pick('downloadContentFromMessage');
+const downloadMediaMessage = pick('downloadMediaMessage');
+const fetchLatestBaileysVersion = pick('fetchLatestBaileysVersion');
+const useMultiFileAuthState = pick('useMultiFileAuthState');
 import qrcode from 'qrcode-terminal';
 import { SESSION_DIR } from '../config.js';
 import { resetState } from '../state.js';
